@@ -467,6 +467,47 @@ body.on-timeline #collage::after {
   margin-bottom: 0;
   pointer-events: none;
 }
+
+/* Seasonal shortcuts hover above the home logo without shifting the search layout. */
+.holiday-specials {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(14px, 5vw, 32px);
+  align-items: end;
+  padding-bottom: 4px;
+  pointer-events: auto;
+}
+.holiday-specials[hidden] { display: none; }
+.holiday-wreath {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(82px, 19vw, 116px);
+  aspect-ratio: 1;
+  color: #fff7db;
+  text-decoration: none;
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.7));
+  animation: wreath-float 4s ease-in-out infinite;
+}
+.holiday-wreath:nth-child(2) { animation-delay: -2s; }
+.holiday-wreath svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.holiday-wreath span {
+  position: relative;
+  max-width: 68%;
+  font: bold clamp(10px, 2.2vw, 13px)/1.05 Georgia, serif;
+  text-align: center;
+  text-shadow: 0 1px 3px #001b0f, 0 1px 5px #001b0f;
+}
+.holiday-wreath:focus-visible { outline: 2px solid #ffe598; outline-offset: 3px; border-radius: 50%; }
+.wreath-lights { animation: wreath-twinkle 2.8s ease-in-out infinite alternate; }
+.holiday-wreath:nth-child(2) .wreath-lights { animation-delay: -1.4s; }
+@keyframes wreath-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+@keyframes wreath-twinkle { from { opacity: .7; } to { opacity: 1; filter: drop-shadow(0 0 3px #ffe89a); } }
+@media (prefers-reduced-motion: reduce) { .holiday-wreath, .wreath-lights { animation: none; } }
+
 .hero-logo-text {
   display: block;
   width: 100%;
@@ -3195,6 +3236,24 @@ body.on-home #back-top, body.on-map #back-top,
          (flex-start), so both sit flush against the search bar with nothing between. -->
     <div class="hero-above">
       <div class="hero-logo-wrap">
+        <div class="holiday-specials" id="holidaySpecials" hidden>
+          <a class="holiday-wreath" href="https://www.youtube.com/watch?v=bsIlygRbhfM" target="_blank" rel="noopener noreferrer" aria-label="Watch Severino Christmas Special">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="37" fill="#09281a" stroke="#123b25" stroke-width="12"/>
+            <circle cx="50" cy="50" r="37" fill="none" stroke="#34754a" stroke-width="10" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#1c5634" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <g class="wreath-lights"><circle cx="50" cy="13" r="2.3" fill="#ffe391"/><circle cx="72" cy="20" r="2.3" fill="#ff7770"/><circle cx="85" cy="37" r="2.2" fill="#ffe391"/><circle cx="86" cy="61" r="2.3" fill="#9bdcff"/><circle cx="72" cy="80" r="2.3" fill="#ffe391"/><circle cx="50" cy="87" r="2.2" fill="#ff7770"/><circle cx="28" cy="80" r="2.3" fill="#ffe391"/><circle cx="14" cy="61" r="2.3" fill="#ff7770"/><circle cx="15" cy="37" r="2.2" fill="#9bdcff"/><circle cx="28" cy="20" r="2.3" fill="#ffe391"/></g>
+            <path d="M50 16 C39 5 34 10 39 18 L49 20 C40 21 39 27 45 28 L50 21 L55 28 C61 27 60 21 51 20 L61 18 C66 10 61 5 50 16Z" fill="#c42e36" stroke="#f16d6a" stroke-width=".8"/>
+          </svg><span>Severino<br>Special</span></a>
+          <a class="holiday-wreath" href="https://www.youtube.com/watch?v=IBdP1lqLsyM" target="_blank" rel="noopener noreferrer" aria-label="Watch Moberg Christmas Special">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="37" fill="#09281a" stroke="#123b25" stroke-width="12"/>
+            <circle cx="50" cy="50" r="37" fill="none" stroke="#34754a" stroke-width="10" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#1c5634" stroke-width="6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <g class="wreath-lights"><circle cx="50" cy="13" r="2.3" fill="#ffe391"/><circle cx="72" cy="20" r="2.3" fill="#ff7770"/><circle cx="85" cy="37" r="2.2" fill="#ffe391"/><circle cx="86" cy="61" r="2.3" fill="#9bdcff"/><circle cx="72" cy="80" r="2.3" fill="#ffe391"/><circle cx="50" cy="87" r="2.2" fill="#ff7770"/><circle cx="28" cy="80" r="2.3" fill="#ffe391"/><circle cx="14" cy="61" r="2.3" fill="#ff7770"/><circle cx="15" cy="37" r="2.2" fill="#9bdcff"/><circle cx="28" cy="20" r="2.3" fill="#ffe391"/></g>
+            <path d="M50 16 C39 5 34 10 39 18 L49 20 C40 21 39 27 45 28 L50 21 L55 28 C61 27 60 21 51 20 L61 18 C66 10 61 5 50 16Z" fill="#c42e36" stroke="#f16d6a" stroke-width=".8"/>
+          </svg><span>Moberg<br>Special</span></a>
+        </div>
         <img src="Title.png" class="hero-logo-text" alt="MOBERINO">
       </div>
     </div>
@@ -3557,6 +3616,26 @@ body.on-home #back-top, body.on-map #back-top,
 
 <script src="data.js"></script>
 <script>
+// Show the specials from the Friday after US Thanksgiving through January 1.
+function updateHolidaySpecials() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const novemberFirst = new Date(year, 10, 1).getDay();
+  const thanksgiving = 1 + (4 - novemberFirst + 7) % 7 + 21;
+  const inSeason = (now.getMonth() === 10 && now.getDate() >= thanksgiving + 1)
+    || now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1);
+  document.getElementById('holidaySpecials').hidden = !inSeason;
+}
+updateHolidaySpecials();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateHolidaySpecials(); });
+// Refresh around local midnight even when the page stays open.
+function scheduleHolidayRefresh() {
+  const now = new Date();
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  setTimeout(() => { updateHolidaySpecials(); scheduleHolidayRefresh(); }, tomorrow - now + 100);
+}
+scheduleHolidayRefresh();
+
 // ── CAT COLORS ──
 const CC = {
   // Moberg
