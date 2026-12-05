@@ -3617,14 +3617,16 @@ body.on-home #back-top, body.on-map #back-top,
 <script src="data.js"></script>
 <script>
 // Show the specials from the Friday after US Thanksgiving through January 1.
-function updateHolidaySpecials() {
-  const now = new Date();
+function isHolidaySpecialSeason(now = new Date()) {
   const year = now.getFullYear();
   const novemberFirst = new Date(year, 10, 1).getDay();
   const thanksgiving = 1 + (4 - novemberFirst + 7) % 7 + 21;
   const inSeason = (now.getMonth() === 10 && now.getDate() >= thanksgiving + 1)
     || now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() === 1);
-  document.getElementById('holidaySpecials').hidden = !inSeason;
+  return inSeason;
+}
+function updateHolidaySpecials() {
+  document.getElementById('holidaySpecials').hidden = !isHolidaySpecialSeason();
 }
 updateHolidaySpecials();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) updateHolidaySpecials(); });
@@ -5141,6 +5143,7 @@ buildDecadeBar();
     if (override !== undefined) return override;
 
     const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    if (isHolidaySpecialSeason(now)) return 'xmas';
     if (m === 1) return 'winter';
     if (m === 2) return 'valentine';
     if (m === 3) return 'stPatricks';
@@ -5182,6 +5185,27 @@ buildDecadeBar();
     const ro = new ResizeObserver(resize);
     ro.observe(document.documentElement);
 
+    // Seed symbols across the whole screen, then bring replacements in from all four edges.
+    function seedSymbols(symbols, margin) {
+      symbols.forEach(p => {
+        const speed = Math.max(0.2, Math.abs(p.vy));
+        p.edge = Math.floor(Math.random() * 4);
+        p.x = Math.random() * W;
+        p.y = Math.random() * H;
+        p.vx = p.edge === 2 ? speed : p.edge === 3 ? -speed : (Math.random() - 0.5) * speed * 0.3;
+        p.vy = p.edge === 0 ? speed : p.edge === 1 ? -speed : (Math.random() - 0.5) * speed * 0.3;
+      });
+    }
+    function recycleSymbol(p, margin) {
+      if (p.x >= -margin && p.x <= W + margin && p.y >= -margin && p.y <= H + margin) return;
+      p.edge = Math.floor(Math.random() * 4);
+      const speed = Math.max(0.2, Math.hypot(p.vx, p.vy));
+      p.x = p.edge === 2 ? -margin : p.edge === 3 ? W + margin : Math.random() * W;
+      p.y = p.edge === 0 ? -margin : p.edge === 1 ? H + margin : Math.random() * H;
+      p.vx = p.edge === 2 ? speed : p.edge === 3 ? -speed : (Math.random() - 0.5) * speed * 0.3;
+      p.vy = p.edge === 0 ? speed : p.edge === 1 ? -speed : (Math.random() - 0.5) * speed * 0.3;
+    }
+
     if (currentSeason === 'xmas') {
       const flakes = Array.from({length: 110}, () => ({
         x: Math.random() * innerWidth, y: Math.random() * innerHeight,
@@ -5199,6 +5223,7 @@ buildDecadeBar();
         vy: 0.25 + Math.random() * 0.5, rot: (Math.random() - 0.5) * 0.7,
         rotV: (Math.random() - 0.5) * 0.008, a: 0.38 + Math.random() * 0.26,
       }));
+      seedSymbols(candyCanes, 80);
       function drawHolidayStar(x, y, r, a) {
         ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a;
         ctx.fillStyle = '#fff4b8'; ctx.shadowColor = '#fff4b8'; ctx.shadowBlur = 12;
@@ -5241,7 +5266,7 @@ buildDecadeBar();
         });
         candyCanes.forEach(p => {
           p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
-          if (p.y > H + 80) { p.y = -80; p.x = Math.random() * W; }
+          recycleSymbol(p, 80);
           drawCandyCane(p);
         });
         raf = requestAnimationFrame(tick);
@@ -5256,11 +5281,12 @@ buildDecadeBar();
         color: ['#ffd24a','#e84a5f','#34d1bf','#f8f7ff','#7f7cff'][Math.floor(Math.random() * 5)],
         a: 0.48 + Math.random() * 0.38,
       }));
+      seedSymbols(confetti, 30);
       (function tick() {
         ctx.clearRect(0, 0, W, H);
         confetti.forEach(p => {
           p.x += p.vx + Math.sin(p.y * 0.012) * 0.22; p.y += p.vy; p.rot += p.rotV;
-          if (p.y > H + 30) { p.y = -30; p.x = Math.random() * W; }
+          recycleSymbol(p, 30);
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a;
           ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
@@ -5289,6 +5315,7 @@ buildDecadeBar();
         a: 0.46 + Math.random() * 0.26,
         phase: Math.random() * Math.PI * 2,
       }));
+      seedSymbols(figures, 180);
       function beginSeasonArt(p) {
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -5364,9 +5391,7 @@ buildDecadeBar();
           p.x += p.vx + Math.sin(p.phase) * 0.08;
           p.y += p.vy;
           p.rot += p.rotV;
-          if (p.y > H + 180) { p.y = -180; p.x = Math.random() * W; }
-          if (p.x < -160) p.x = W + 160;
-          if (p.x > W + 160) p.x = -160;
+          recycleSymbol(p, 180);
           if (p.kind === 'ghost') drawElegantGhost(p);
           else drawElegantPumpkin(p);
         });
@@ -5485,6 +5510,7 @@ buildDecadeBar();
           vy: 0.34 + Math.random() * 0.72, rot: (Math.random() - 0.5) * 0.35,
           rotV: (Math.random() - 0.5) * 0.012, a: 0.46 + Math.random() * 0.30,
         }));
+        seedSymbols(pieces, 80);
         function drawGolfClub(p) {
           const s = p.s * 1.35;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = p.a;
@@ -5535,7 +5561,7 @@ buildDecadeBar();
           ctx.clearRect(0, 0, W, H);
           pieces.forEach(p => {
             p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
-            if (p.y > H + 80) { p.y = -80; p.x = Math.random() * W; }
+            recycleSymbol(p, 80);
             if (p.kind === 'flag') drawGolfFlag(p);
             else if (p.kind === 'azalea') drawAzalea(p);
             else drawGolfClub(p);
@@ -5596,6 +5622,7 @@ buildDecadeBar();
           vy: 0.28 + Math.random() * 0.68, rot: Math.random() * Math.PI * 2,
           rotV: (Math.random() - 0.5) * 0.016, a: 0.44 + Math.random() * 0.26,
         }));
+        seedSymbols(harvest, 70);
         const SEPT_STYLE = {
           ink: 'rgba(255,204,128,0.62)',
           appleWash: 'rgba(190,36,32,0.18)',
@@ -5663,7 +5690,7 @@ buildDecadeBar();
           ctx.clearRect(0, 0, W, H);
           harvest.forEach(p => {
             p.x += p.vx + Math.sin(p.y * 0.01) * 0.14; p.y += p.vy; p.rot += p.rotV;
-            if (p.y > H + 70) { p.y = -70; p.x = Math.random() * W; }
+            recycleSymbol(p, 70);
             if (p.kind === 'apple') drawApple(p);
             else drawMapleLeaf(p);
           });
@@ -5686,6 +5713,7 @@ buildDecadeBar();
           vy: 0.30 + Math.random() * 0.66, rot: (Math.random() - 0.5) * 0.48,
           rotV: (Math.random() - 0.5) * 0.014, a: 0.44 + Math.random() * 0.28,
         }));
+        seedSymbols(table, 90);
         const THANKS_STYLE = {
           ink: 'rgba(255,198,128,0.66)',
           turkeyWash: 'rgba(142,72,28,0.16)',
@@ -5757,7 +5785,7 @@ buildDecadeBar();
           ctx.clearRect(0, 0, W, H);
           table.forEach(p => {
             p.x += p.vx + Math.sin(p.y * 0.01) * 0.10; p.y += p.vy; p.rot += p.rotV;
-            if (p.y > H + 90) { p.y = -90; p.x = Math.random() * W; }
+            recycleSymbol(p, 90);
             if (p.kind === 'pie') drawPie(p);
             else drawTurkey(p);
           });
@@ -5791,15 +5819,14 @@ buildDecadeBar();
           glyph: FALLING_THEME.glyphs[Math.floor(Math.random() * FALLING_THEME.glyphs.length)],
           color: FALLING_THEME.colors[Math.floor(Math.random() * FALLING_THEME.colors.length)],
         }));
+        seedSymbols(items, 60);
         (function tick() {
           ctx.clearRect(0, 0, W, H);
           items.forEach(p => {
             p.x += p.vx + Math.sin((p.y + p.s) * 0.01) * 0.08;
             p.y += p.vy;
             p.rot += p.rotV;
-            if (p.y > H + 60) { p.y = -60; p.x = Math.random() * W; }
-            if (p.x < -60) p.x = W + 60;
-            if (p.x > W + 60) p.x = -60;
+            recycleSymbol(p, 60);
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
@@ -5836,6 +5863,7 @@ buildDecadeBar();
     });
     if (seasonOn) startParticles(); else if (particleStop) particleStop();
   };
+  if (isHolidaySpecialSeason() && currentSeason) window.toggleSeasonTheme();
 })();
 
 // ── C: MYSTERY TAPE SHUFFLE ──
