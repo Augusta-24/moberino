@@ -564,7 +564,9 @@ body.on-timeline #collage::after {
 .search-wrap {
   flex: 1;
   display: flex; align-items: center; gap: 10px;
-  background: var(--theme-panel-bg);
+  background: var(--theme-panel-bg-mid);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
   border: 1px solid var(--theme-line-22);
   border-radius: 10px;
   padding: 13px 16px;
@@ -5186,9 +5188,9 @@ buildDecadeBar();
     ro.observe(document.documentElement);
 
     // Seed symbols across the whole screen, then bring replacements in from all four edges.
-    function seedSymbols(symbols, margin) {
+    function seedSymbols(symbols, margin, minSpeed = 0.2) {
       symbols.forEach(p => {
-        const speed = Math.max(0.2, Math.abs(p.vy));
+        const speed = Math.max(minSpeed, Math.abs(p.vy));
         p.edge = Math.floor(Math.random() * 4);
         p.x = Math.random() * W;
         p.y = Math.random() * H;
@@ -5199,7 +5201,7 @@ buildDecadeBar();
     function recycleSymbol(p, margin) {
       if (p.x >= -margin && p.x <= W + margin && p.y >= -margin && p.y <= H + margin) return;
       p.edge = Math.floor(Math.random() * 4);
-      const speed = Math.max(0.2, Math.hypot(p.vx, p.vy));
+      const speed = Math.hypot(p.vx, p.vy);
       p.x = p.edge === 2 ? -margin : p.edge === 3 ? W + margin : Math.random() * W;
       p.y = p.edge === 0 ? -margin : p.edge === 1 ? H + margin : Math.random() * H;
       p.vx = p.edge === 2 ? speed : p.edge === 3 ? -speed : (Math.random() - 0.5) * speed * 0.3;
@@ -5220,10 +5222,10 @@ buildDecadeBar();
       const candyCanes = Array.from({length: 12}, () => ({
         x: Math.random() * innerWidth, y: -80 - Math.random() * innerHeight,
         s: 22 + Math.random() * 18, vx: (Math.random() - 0.5) * 0.22,
-        vy: 0.25 + Math.random() * 0.5, rot: (Math.random() - 0.5) * 0.7,
-        rotV: (Math.random() - 0.5) * 0.008, a: 0.38 + Math.random() * 0.26,
+        vy: 0.14 + Math.random() * 0.28, rot: (Math.random() - 0.5) * 0.7,
+        rotV: (Math.random() - 0.5) * 0.004, a: 0.38 + Math.random() * 0.26,
       }));
-      seedSymbols(candyCanes, 80);
+      seedSymbols(candyCanes, 80, 0.14);
       function drawHolidayStar(x, y, r, a) {
         ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a;
         ctx.fillStyle = '#fff4b8'; ctx.shadowColor = '#fff4b8'; ctx.shadowBlur = 12;
