@@ -2615,6 +2615,57 @@ body.main-scrolled .main-site-header .page-nav-btn.active::after {
 }
 
 /* ── SEASONAL THEME OVERLAYS ── */
+/* Match the sticky header and Back to top strip to the seasonal overlay.
+   Removing the season class restores the selected site's palette. */
+body.theme-july4 {
+  --theme-nav-bg: rgba(8,18,59,0.94);
+  --theme-back-top-bg: rgba(104,14,30,0.96);
+}
+body.theme-halloween {
+  --theme-nav-bg: rgba(46,16,3,0.94);
+  --theme-back-top-bg: rgba(118,48,8,0.96);
+}
+body.theme-xmas {
+  --theme-nav-bg: rgba(0,39,16,0.94);
+  --theme-back-top-bg: rgba(5,83,38,0.96);
+}
+body.theme-winter {
+  --theme-nav-bg: rgba(10,28,58,0.94);
+  --theme-back-top-bg: rgba(32,70,111,0.96);
+}
+body.theme-valentine {
+  --theme-nav-bg: rgba(58,7,30,0.94);
+  --theme-back-top-bg: rgba(117,22,58,0.96);
+}
+body.theme-stPatricks {
+  --theme-nav-bg: rgba(0,44,24,0.94);
+  --theme-back-top-bg: rgba(0,90,53,0.96);
+}
+body.theme-golf {
+  --theme-nav-bg: rgba(15,46,21,0.94);
+  --theme-back-top-bg: rgba(43,91,42,0.96);
+}
+body.theme-mayFlowers {
+  --theme-nav-bg: rgba(35,22,57,0.94);
+  --theme-back-top-bg: rgba(81,54,113,0.96);
+}
+body.theme-lateSummer {
+  --theme-nav-bg: rgba(18,20,24,0.94);
+  --theme-back-top-bg: rgba(54,58,65,0.96);
+}
+body.theme-september {
+  --theme-nav-bg: rgba(55,9,16,0.94);
+  --theme-back-top-bg: rgba(105,24,35,0.96);
+}
+body.theme-thanksgiving {
+  --theme-nav-bg: rgba(53,25,8,0.94);
+  --theme-back-top-bg: rgba(108,54,16,0.96);
+}
+/* Retro normally uses dark lettering on a cream strip. */
+html.site-theme-retro body[class*="theme-"] #back-top {
+  color: #fff;
+}
+
 body.theme-july4     #collage::after {
   background: repeating-linear-gradient(
     -28deg,
