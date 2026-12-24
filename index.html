@@ -2615,51 +2615,65 @@ body.main-scrolled .main-site-header .page-nav-btn.active::after {
 }
 
 /* ── SEASONAL THEME OVERLAYS ── */
-body.theme-july4     #collage::after {
-  background: repeating-linear-gradient(
-    -28deg,
-    rgba(68,4,12,0.96) 0px, rgba(68,4,12,0.96) 44px,
-    rgba(4,14,68,0.96) 44px, rgba(4,14,68,0.96) 88px
-  );
+body.theme-winter { --season-rgb: 10 28 58; --season-tint: .88; --season-dense: .96; }
+body.theme-valentine { --season-rgb: 68 8 34; --season-tint: .88; --season-dense: .96; }
+body.theme-stPatricks { --season-rgb: 0 52 24; --season-tint: .88; --season-dense: .96; }
+body.theme-golf { --season-rgb: 18 62 28; --season-tint: .86; --season-dense: .95; }
+body.theme-mayFlowers { --season-rgb: 42 28 66; --season-tint: .86; --season-dense: .95; }
+body.theme-july4 { --season-rgb: 4 14 68; --season-tint: .96; --season-dense: .97; }
+body.theme-lateSummer { --season-rgb: 18 20 24; --season-tint: .88; --season-dense: .97; }
+body.theme-september { --season-rgb: 64 10 18; --season-tint: .88; --season-dense: .96; }
+body.theme-halloween { --season-rgb: 52 18 0; --season-tint: .90; --season-dense: .98; }
+body.theme-thanksgiving { --season-rgb: 62 28 8; --season-tint: .90; --season-dense: .98; }
+body.theme-xmas { --season-rgb: 0 52 18; --season-tint: .88; --season-dense: .98; }
+
+body.season-active {
+  --season-ink: rgb(var(--season-rgb));
+  --season-panel: var(--season-ink);
+  --season-control: color-mix(in srgb, var(--season-ink) 78%, white);
+  --season-nav: var(--season-ink);
+  --navy: var(--season-ink);
+  --navy2: var(--season-panel);
+  --theme-site-bg: var(--season-ink);
+  --theme-nav-bg: var(--season-nav);
+  --theme-nav-mobile-bg: var(--season-nav);
+  --theme-overlay-bg: rgb(var(--season-rgb) / .94);
+  --theme-dark-panel-bg: var(--season-panel);
+  --theme-deep-panel-bg: var(--season-panel);
+  --theme-dropdown-bg: var(--season-panel);
+  --theme-mobile-action-bg: var(--season-control);
+  --theme-map-control-bg: var(--season-panel);
+  --theme-map-control-bg-active: var(--season-control);
+  --theme-map-zoom-bg-active: var(--season-control);
+  --theme-back-top-bg: var(--season-control);
+  --theme-card-overlay: rgb(var(--season-rgb) / .78);
+  --theme-video-grad-mid: rgb(var(--season-rgb) / .45);
+  --theme-video-grad-soft: rgb(var(--season-rgb) / .08);
+  --theme-panel-bg-soft: color-mix(in srgb, var(--season-control) 65%, transparent);
+  --theme-panel-bg: var(--season-control);
+  --theme-panel-bg-mid: var(--season-control);
+  --theme-panel-bg-overlay-input: var(--season-control);
+  --theme-panel-bg-strong: var(--season-control);
+  --theme-panel-bg-active: color-mix(in srgb, var(--season-control) 92%, white);
+  --theme-panel-bg-hover: var(--theme-panel-bg-active);
+  --theme-panel-bg-focus: var(--theme-panel-bg-active);
 }
-body.theme-halloween #collage::after { background: rgba(52,18,0,0.90); }
-body.theme-xmas      #collage::after { background: rgba(0,52,18,0.88); }
-body.theme-winter    #collage::after { background: rgba(10,28,58,0.88); }
-body.theme-valentine #collage::after { background: rgba(68,8,34,0.88); }
-body.theme-stPatricks #collage::after { background: rgba(0,52,24,0.88); }
-body.theme-golf      #collage::after { background: rgba(18,62,28,0.86); }
-body.theme-mayFlowers #collage::after { background: rgba(42,28,66,0.86); }
-body.theme-lateSummer #collage::after { background: rgba(18,20,24,0.88); }
-body.theme-september #collage::after { background: rgba(64,10,18,0.88); }
-body.theme-thanksgiving #collage::after { background: rgba(62,28,8,0.90); }
-body.theme-july4.on-detail     #collage::after,
-body.theme-july4.on-timeline   #collage::after {
-  background: repeating-linear-gradient(
-    -28deg,
-    rgba(68,4,12,0.97) 0px, rgba(68,4,12,0.97) 44px,
-    rgba(4,14,68,0.97) 44px, rgba(4,14,68,0.97) 88px
-  );
+html.site-theme-retro body.season-active {
+  --season-panel: color-mix(in srgb, var(--season-ink) 12%, #f4f0e6);
+  --season-control: color-mix(in srgb, var(--season-ink) 20%, #f4f0e6);
+  --season-nav: var(--season-panel);
 }
-body.theme-halloween.on-detail   #collage::after,
-body.theme-halloween.on-timeline #collage::after { background: rgba(52,18,0,0.98); }
-body.theme-xmas.on-detail   #collage::after,
-body.theme-xmas.on-timeline #collage::after { background: rgba(0,52,18,0.98); }
-body.theme-winter.on-detail #collage::after,
-body.theme-winter.on-timeline #collage::after { background: rgba(10,28,58,0.96); }
-body.theme-valentine.on-detail #collage::after,
-body.theme-valentine.on-timeline #collage::after { background: rgba(68,8,34,0.96); }
-body.theme-stPatricks.on-detail #collage::after,
-body.theme-stPatricks.on-timeline #collage::after { background: rgba(0,52,24,0.96); }
-body.theme-golf.on-detail #collage::after,
-body.theme-golf.on-timeline #collage::after { background: rgba(18,62,28,0.95); }
-body.theme-mayFlowers.on-detail #collage::after,
-body.theme-mayFlowers.on-timeline #collage::after { background: rgba(42,28,66,0.95); }
-body.theme-lateSummer.on-detail #collage::after,
-body.theme-lateSummer.on-timeline #collage::after { background: rgba(18,20,24,0.97); }
-body.theme-september.on-detail #collage::after,
-body.theme-september.on-timeline #collage::after { background: rgba(64,10,18,0.96); }
-body.theme-thanksgiving.on-detail #collage::after,
-body.theme-thanksgiving.on-timeline #collage::after { background: rgba(62,28,8,0.98); }
+body.season-active:is(.on-detail, .on-timeline) {
+  --season-tint: var(--season-dense);
+}
+html body.season-active #collage::after {
+  background: rgb(var(--season-rgb) / var(--season-tint));
+}
+html body.season-active.theme-july4 #collage::after {
+  background: repeating-linear-gradient(-28deg,
+    rgb(68 4 12 / var(--season-tint)) 0 44px,
+    rgb(var(--season-rgb) / var(--season-tint)) 44px 88px);
+}
 
 /* Seasonal icon button */
 #seasonBtn { position: relative; overflow: hidden; }
@@ -5860,6 +5874,7 @@ buildDecadeBar();
     if (!currentSeason) return;
     seasonOn = !seasonOn;
     document.body.classList.toggle(`theme-${currentSeason}`, seasonOn);
+    document.body.classList.toggle('season-active', seasonOn);
     [document.getElementById('seasonBtn'), document.getElementById('mobileSeasonBtn')].forEach(btn => {
       if (btn) btn.classList.toggle('active', seasonOn);
     });
