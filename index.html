@@ -2615,6 +2615,19 @@ body.main-scrolled .main-site-header .page-nav-btn.active::after {
 }
 
 /* ── SEASONAL THEME OVERLAYS ── */
+/* Retro normally uses dark lettering on a cream strip. */
+html.site-theme-retro body[class*="theme-"] #back-top {
+  color: #fff;
+}
+
+body.theme-july4     #collage::after {
+  background: repeating-linear-gradient(
+    -28deg,
+    rgba(68,4,12,0.96) 0px, rgba(68,4,12,0.96) 44px,
+    rgba(4,14,68,0.96) 44px, rgba(4,14,68,0.96) 88px
+  );
+}
+
 body.theme-winter { --season-rgb: 10 28 58; --season-tint: .88; --season-dense: .96; }
 body.theme-valentine { --season-rgb: 68 8 34; --season-tint: .88; --season-dense: .96; }
 body.theme-stPatricks { --season-rgb: 0 52 24; --season-tint: .88; --season-dense: .96; }
